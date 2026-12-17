@@ -4,7 +4,8 @@
 {
 const $ = id => document.getElementById(id);
 const S = {heat: false, spin: false};
-const KWH = 950, KWP = 0.5;
+const CLIP = 0.938; // bridage IQ8MC (~320 W AC) calculé heure par heure sur PVGIS 2011-2020
+const KWH = 950 * CLIP, KWP = 0.5;
 const ROT = 22 * Math.PI / 180;               // façade orientée 158° (SSE) : rotation du repère maison vers le repère monde
 const ORIGIN = new THREE.Vector3(-8.40, 0, 2.25); // origine du repère maison dans le repère monde (est, haut, -nord)
 const GARDEN = 0.8;                             // jardins arrière ~0,8 m au-dessus du trottoir
