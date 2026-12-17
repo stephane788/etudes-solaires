@@ -50,7 +50,11 @@ function makeTextures() {
     const rows = 15, rh = h / rows, bw = w / 4.6;
     for (let r = 0; r < rows; r++) for (let c = -1; c < 6; c++) { x.fillStyle = shade(base, rnd(-0.08, 0.05)); x.fillRect(c * bw + (r % 2) * bw / 2 + 2, r * rh + 2, bw - 4, rh - 4); }
   });
-  TX.brick = brick('#9b4430', '#c9bba6'); TX.brick2 = brick('#8a4a35', '#bdb09c'); TX.brickNew = brick('#a8503a', '#d2c8b8');
+  TX.brick = brick('#9b4430', '#c9bba6'); TX.brickC = brick('#b4563a', '#d6cbb8'); TX.brickPl = brick('#8c4632', '#c4b8a4');
+  TX.doorWhite = canvasTex(256, 640, (x, w, h) => { x.fillStyle = '#f3f2ee'; x.fillRect(0, 0, w, h); const t = h * 0.2;
+    x.fillStyle = '#26303a'; x.fillRect(14, 12, w - 28, t - 18); x.strokeStyle = '#f3f2ee'; x.lineWidth = 7; x.beginPath(); x.moveTo(14, t - 6); x.lineTo(w / 2, 12); x.lineTo(w - 14, t - 6); x.moveTo(w / 2, 12); x.lineTo(w / 2, t - 6); x.stroke();
+    x.fillStyle = '#e4e3de'; x.fillRect(0, t - 6, w, 10); x.strokeStyle = 'rgba(0,0,0,0.13)'; x.lineWidth = 4; [[0.2, 0.38], [0.44, 0.6], [0.66, 0.92]].forEach(([a, b]) => x.strokeRect(36, a * h + 20, w - 72, (b - a) * h - 20));
+    x.fillStyle = '#b9bcc0'; x.fillRect(w * 0.14, h * 0.55, 34, 8); }); TX.brick2 = brick('#8a4a35', '#bdb09c'); TX.brickNew = brick('#a8503a', '#d2c8b8');
   TX.whiteBrick = canvasTex(512, 512, (x, w, h) => { x.fillStyle = '#d9d7d0'; x.fillRect(0, 0, w, h); const rows = 15, rh = h / rows, bw = w / 4.6;
     for (let r = 0; r < rows; r++) for (let c = -1; c < 6; c++) { x.fillStyle = shade('#efede7', rnd(-0.03, 0.01)); x.fillRect(c * bw + (r % 2) * bw / 2 + 2, r * rh + 2, bw - 4, rh - 4); } });
   TX.render = canvasTex(256, 256, (x, w, h) => { x.fillStyle = '#d8cbb0'; x.fillRect(0, 0, w, h); for (let i = 0; i < 1500; i++) { x.fillStyle = `rgba(0,0,0,${rnd(0, 0.05)})`; x.fillRect(rnd(0, w), rnd(0, h), 2, 2); } });
@@ -84,7 +88,7 @@ function mat(key) {
     tile: () => std({map: TX.tile, roughness: 0.8}), thermal: () => new THREE.MeshPhysicalMaterial({envMap: ENV, map: TX.thermal, roughness: 0.1, clearcoat: 1, envMapIntensity: 0.8}),
     flat: () => std({color: 0x4a4c50, roughness: 0.95}), gravel: () => std({map: TX.stone, color: 0xb8b4aa, roughness: 1}),
     slate: () => std({map: TX.slate, roughness: 0.75}), slate2: () => std({map: TX.slate2, roughness: 0.75}), slateDark: () => std({map: TX.slateDark, roughness: 0.65}),
-    brick: () => std({map: TX.brick}), brick2: () => std({map: TX.brick2}), brickNew: () => std({map: TX.brickNew}), whiteBrick: () => std({map: TX.whiteBrick}),
+    brick: () => std({map: TX.brick}), brick2: () => std({map: TX.brick2}), brickNew: () => std({map: TX.brickNew}), brickC: () => std({map: TX.brickC}), brickPl: () => std({map: TX.brickPl}), doorWhite: () => std({map: TX.doorWhite, roughness: 0.4}), arch: () => std({color: 0xa24a31, roughness: 0.9}), whiteBrick: () => std({map: TX.whiteBrick}),
     render: () => std({map: TX.render}), stone: () => std({map: TX.stone, roughness: 0.85}),
     grass: () => std({map: TX.grass}), pave: () => std({map: TX.pave}), asphalt: () => std({map: TX.asphalt, roughness: 0.95}), field: () => std({map: TX.field}),
     fascia: () => std({color: 0x2f3237, roughness: 0.55}), zinc: () => std({color: 0x7d838b, roughness: 0.35, metalness: 0.6}),
@@ -196,14 +200,32 @@ function buildBlock() {
   for (let u = -88; u < 90; u += 6) box(u, u + 3, 0.02, 0.03, 10.55, 10.7, 'line');
 
   // ===== maison du client : toit à deux versants, faîtage parallèle à la rue (mesures LiDAR) =====
-  const H = {u0: -3.4, u1: 3.4, vb: -4.7, vf: 4.7, eF: 6.3, eB: 6.3, rv: 0, rh: 10.0, wall: 'brick2', roof: 'tile', ov: 0.3};
+  const H = {u0: -3.4, u1: 3.4, vb: -4.7, vf: 4.7, eF: 6.3, eB: 6.3, rv: 0, rh: 10.0, wall: 'brickC', roof: 'tile', ov: 0.3};
   gable(H); const vf = H.vf;
-  box(H.u0, H.u1, 0, 0.45, vf, vf + 0.04, 'stone');
-  face(-2.9, -1.95, 0.25, 2.5, vf, 1, 'door', 0.04); box(-3.05, -1.8, 2.5, 2.7, vf, vf + 0.06, 'stone');
-  box(-3.1, -1.75, 0, 0.18, vf, vf + 0.6, 'stone');
-  windowAt(-1.2, 0.6, 0.95, 2.45, vf, 1, {frame: 'white', lintel: true, sill: 'stone'});
-  windowAt(1.3, 2.9, 0.95, 2.45, vf, 1, {frame: 'white', lintel: true, sill: 'stone'});
-  [[-2.9, -1.9], [-0.8, 0.4], [1.5, 2.7]].forEach(([a, b]) => windowAt(a, b, 3.6, 5.0, vf, 1, {frame: 'white', lintel: true, sill: 'stone'}));
+  // façade d'après la photo Street View : 2 travées, baies cintrées, porte blanche à imposte, corniche à denticules
+  box(H.u0, H.u1, 0, 0.85, vf, vf + 0.03, 'brickPl');
+  const arched = (u0, u1, y0, y1, door) => {           // arc segmentaire en briques + clé de voûte en pierre
+    const n = 9, R = (u1 - u0) / 2 + 0.16, c = (u0 + u1) / 2;
+    for (let i = 0; i < n; i++) { const a0 = Math.PI * (0.2 + 0.6 * i / n), a1 = Math.PI * (0.2 + 0.6 * (i + 1) / n);
+      const xa = c - R * Math.cos(a0) / Math.cos(Math.PI * 0.2) * 0.98, xb = c - R * Math.cos(a1) / Math.cos(Math.PI * 0.2) * 0.98;
+      const ya = y1 + 0.18 * Math.sin(Math.PI * i / n), yb = y1 + 0.18 * Math.sin(Math.PI * (i + 1) / n);
+      box(Math.min(xa, xb), Math.max(xa, xb), (ya + yb) / 2 - 0.02, (ya + yb) / 2 + 0.24, vf, vf + 0.04, 'arch'); }
+    box(c - 0.1, c + 0.1, y1 + 0.1, y1 + 0.42, vf, vf + 0.07, 'stone');
+    face(u0 + 0.06, u1 - 0.06, y1 - 0.02, y1 + 0.12, vf, 1, door ? 'doorWhite' : 'white', 0.06);
+  };
+  // travée gauche : grande fenêtre rez + étage
+  windowAt(-1.75, -0.05, 0.95, 2.75, vf, 1, {frame: 'white', sill: 'stone'}); arched(-1.75, -0.05, 0.95, 2.75);
+  windowAt(-1.7, -0.1, 3.65, 5.25, vf, 1, {frame: 'white', sill: 'stone'}); arched(-1.7, -0.1, 3.65, 5.25);
+  // travée droite : porte blanche avec imposte, fenêtre étroite à l'étage
+  face(1.75, 2.75, 0.3, 2.95, vf, 1, 'doorWhite', 0.05); arched(1.75, 2.75, 0.3, 2.95, true);
+  box(1.6, 2.9, 0, 0.15, vf, vf + 0.35, 'stone'); box(1.65, 2.85, 0.15, 0.3, vf, vf + 0.22, 'stone');
+  windowAt(1.65, 2.75, 3.65, 5.25, vf, 1, {frame: 'white', sill: 'stone'}); arched(1.65, 2.75, 3.65, 5.25);
+  box(1.15, 1.45, 1.25, 1.5, vf, vf + 0.14, 'zinc');                  // boîte aux lettres
+  box(-3.35, -2.85, 0.02, 0.9, vf, vf + 0.3, 'white');                // coffret compteur
+  // corniche de briques à denticules sous la gouttière
+  box(H.u0, H.u1, 5.95, 6.12, vf, vf + 0.12, 'arch');
+  for (let u = H.u0 + 0.1; u < H.u1 - 0.1; u += 0.3) box(u, u + 0.12, 5.78, 5.95, vf, vf + 0.08, 'arch');
+  box(H.u0, H.u1, 5.62, 5.7, vf, vf + 0.05, 'arch');
   // pignons : murs mitoyens bas ; ouvertures côté jardin
   [[-2.6, -1.4], [0.6, 1.8]].forEach(([a, b]) => windowAt(a, b, 3.7, 5.0, H.vb, -1, {frame: 'white'}));
   // capteurs solaires thermiques existants (versant jardin) — position à confirmer
@@ -218,13 +240,15 @@ function buildBlock() {
   flatRoof(-2.7, 0.3, -8.7, -4.7, 3.5, 'brick2');
   windowAt(-2.2, -0.4, 0.5, 2.5, -8.7, -1, {frame: 'white'});
   // ===== voisin sud : volume bas à toit plat collé à la maison, puis maison =====
-  flatRoof(-6.3, -3.4, -5.0, 4.6, 3.2, 'whiteBrick');
-  face(-5.9, -3.8, 0.05, 2.3, 4.6, 1, 'garageWhite', 0.04);
+  flatRoof(-6.3, -3.4, -5.0, 4.6, 3.2, 'brick');
+  face(-5.9, -3.9, 0.05, 2.3, 4.6, 1, 'garageWhite', 0.04);
+  for (let k = 0; k < 4; k++) box(-3.9 - k * 0.6, -3.4, 3.2, 3.45 + k * 0.6, 4.4, 4.6, 'brick');
   gable({u0: -14, u1: -6.3, vb: -5.5, vf: 4.4, eF: 5.4, eB: 5.4, rv: -0.5, rh: 7.6, wall: 'brick', roof: 'slate2'});
+  chimney(-7.4, 1.6, 8.4, 6.7);
   [-12.5, -10, -7.8].forEach(u => { windowAt(u - 0.6, u + 0.6, 0.9, 2.3, 4.4, 1, {frame: 'white'}); windowAt(u - 0.55, u + 0.55, 3.3, 4.5, 4.4, 1, {frame: 'white'}); });
   // ===== voisin nord : maison plus basse =====
-  gable({u0: 3.4, u1: 9.5, vb: -4.2, vf: 4.7, eF: 3.6, eB: 3.6, rv: 0.4, rh: 5.8, wall: 'render', roof: 'slate'});
-  windowAt(4.3, 5.6, 0.9, 2.3, 4.7, 1, {frame: 'white'}); face(6.6, 8.9, 0.05, 2.3, 4.7, 1, 'garageNavy', 0.04);
+  gable({u0: 3.4, u1: 9.5, vb: -4.2, vf: 4.7, eF: 3.6, eB: 3.6, rv: 0.4, rh: 5.8, wall: 'brick', roof: 'tile'});
+  face(3.9, 6.1, 0.05, 2.3, 4.7, 1, 'garageWhite', 0.04); windowAt(7.0, 8.3, 0.9, 2.3, 4.7, 1, {frame: 'white'});
   gable({u0: 9.5, u1: 17, vb: -5, vf: 4.7, eF: 5.2, eB: 5.2, rv: 0, rh: 8.5, wall: 'brickNew', roof: 'slateDark'});
   [11, 13.5, 15.8].forEach(u => { windowAt(u - 0.6, u + 0.6, 0.9, 2.3, 4.7, 1, {frame: 'dark'}); windowAt(u - 0.5, u + 0.5, 3.3, 4.4, 4.7, 1, {frame: 'dark'}); });
   // ===== en face, de l'autre côté de la rue =====
@@ -332,7 +356,7 @@ function setSun() {
 }
 
 // ---------- vues ----------
-const VIEWS = {rue: [[-3, 6, 30], [0, 5.5, 0]], jardin: [[-14, 15, -26], [0.5, 5, -4]], toit: [[-4, 16, 14], [0, 8, 1.5]], dessus: [[0, 38, -1.5], [0, 0, -1.5]]};
+const VIEWS = {rue: [[-2, 3.4, 25], [0, 5.2, 0]], jardin: [[-14, 15, -26], [0.5, 5, -4]], toit: [[-4, 16, 14], [0, 8, 1.5]], dessus: [[0, 38, -1.5], [0, 0, -1.5]]};
 function view(k) {
   const [p, t] = VIEWS[k];
   cam.position.copy(world.localToWorld(new THREE.Vector3(...p))); ctl.target.copy(world.localToWorld(new THREE.Vector3(...t)));
