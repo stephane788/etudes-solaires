@@ -56,6 +56,15 @@ ul{padding-left:1.2em;margin:6px 0}li{margin:4px 0}
 #brand img{display:block;height:30px;width:auto}
 #brand img.k{height:26px;border-radius:3px}
 @media(max-width:640px){#brand{top:auto;bottom:10px;right:10px}#brand img{height:20px}#brand img.k{height:18px}}
+h3.sub{font-size:16px;margin:4px 0 10px}
+.warn{border-left:4px solid #f4a340;background:var(--panel);padding:10px 14px;border-radius:4px}
+.mbars div{display:grid;grid-template-columns:3.4em minmax(0,1fr) 3em;gap:8px;align-items:center;margin:5px 0;font-size:14px}
+.mbars i{display:flex;height:14px;border-radius:3px;background:var(--line);overflow:hidden}
+.mbars s{display:block;height:100%;text-decoration:none}
+.mbars s.b,.leg s.b{background:var(--band)} .mbars s.a,.leg s.a{background:#f4a340}
+.mbars em{font-style:normal;text-align:right;font-weight:700}
+.leg{font-size:13px;color:var(--mute)} .leg s{display:inline-block;width:12px;height:12px;border-radius:2px;vertical-align:-1px;margin:0 3px 0 10px} .leg s.c{background:var(--line)}
+table.bt th{font-size:13px;color:var(--mute);font-weight:500;text-align:left;padding:4px} table.bt td{text-align:left;font-weight:400} table.bt td:nth-child(3){font-weight:700}
 </style>
 </head>
 <body>
@@ -107,6 +116,35 @@ ul{padding-left:1.2em;margin:6px 0}li{margin:4px 0}
 <div class="bars" id="bars"></div>
 <p>Production de chaque panneau par rapport à un panneau idéal (plein sud, 35°, sans ombre). La maison n'a pas de versant sud : le versant côté rue, orienté est, est le meilleur des deux (environ 15 % de plus que le versant jardin, orienté ouest) et ne reçoit pratiquement aucune ombre. La plate-forme permet d'orienter deux panneaux vers le sud : ce sont les deux meilleurs de l'installation, malgré un peu d'ombre de la maison voisine en hiver.</p>
 </section>
+<section id="batterie">
+<h2>Et avec la batterie de 5,12 kWh ?</h2>
+<p class="warn"><b>Estimation provisoire, sous réserve de la communication de votre consommation annuelle.</b> Faute de relevé, nous avons pris une consommation de 5&nbsp;000 kWh par an (et testé 3&nbsp;500 et 6&nbsp;500 kWh). Votre eau chaude étant produite par vos capteurs solaires thermiques, aucun chauffe-eau électrique n'est compté. Les chiffres seront recalculés dès réception de votre consommation réelle (dernière facture de régularisation).</p>
+<p>Sans batterie, les panneaux produisent surtout le matin et en milieu de journée, quand la maison consomme peu : le surplus part sur le réseau. La batterie le garde pour le soir et la nuit. Simulation heure par heure sur dix ans de météo réelle (2011-2020).</p>
+<div class="figs">
+<div class="fig"><b>32&nbsp;% → 53&nbsp;%</b><span>de votre consommation couverte par vos panneaux</span></div>
+<div class="fig hot"><b>+&nbsp;1&nbsp;033 kWh</b><span>de votre production consommés chez vous chaque année</span></div>
+<div class="fig"><b>3&nbsp;390 → 2&nbsp;357</b><span>kWh achetés au réseau par an</span></div>
+<div class="fig"><b>≈ 263 €/an</b><span>d'économie grâce à la batterie, soit environ 5,7 ans pour l'amortir (1&nbsp;500 € TVAC)</span></div>
+</div>
+<div class="two">
+<div>
+<h3 class="sub">Part de votre consommation couverte, mois par mois (5&nbsp;000 kWh/an)</h3>
+<div class="mbars"><div><span>janv.</span><i style="width:97.6%"><s class="b" style="width:14.6%"></s><s class="a" style="width:5.2%"></s></i><em>20&nbsp;%</em></div><div><span>févr.</span><i style="width:85.6%"><s class="b" style="width:22.8%"></s><s class="a" style="width:12.3%"></s></i><em>35&nbsp;%</em></div><div><span>mars</span><i style="width:86.0%"><s class="b" style="width:33.3%"></s><s class="a" style="width:19.4%"></s></i><em>53&nbsp;%</em></div><div><span>avr.</span><i style="width:75.7%"><s class="b" style="width:43.6%"></s><s class="a" style="width:29.0%"></s></i><em>73&nbsp;%</em></div><div><span>mai</span><i style="width:70.2%"><s class="b" style="width:47.7%"></s><s class="a" style="width:32.8%"></s></i><em>81&nbsp;%</em></div><div><span>juin</span><i style="width:62.0%"><s class="b" style="width:51.1%"></s><s class="a" style="width:36.3%"></s></i><em>87&nbsp;%</em></div><div><span>juil.</span><i style="width:62.5%"><s class="b" style="width:50.9%"></s><s class="a" style="width:37.7%"></s></i><em>89&nbsp;%</em></div><div><span>août</span><i style="width:64.0%"><s class="b" style="width:47.1%"></s><s class="a" style="width:36.0%"></s></i><em>83&nbsp;%</em></div><div><span>sept.</span><i style="width:68.0%"><s class="b" style="width:40.2%"></s><s class="a" style="width:30.6%"></s></i><em>71&nbsp;%</em></div><div><span>oct.</span><i style="width:78.1%"><s class="b" style="width:28.8%"></s><s class="a" style="width:18.2%"></s></i><em>47&nbsp;%</em></div><div><span>nov.</span><i style="width:86.9%"><s class="b" style="width:18.8%"></s><s class="a" style="width:9.5%"></s></i><em>28&nbsp;%</em></div><div><span>déc.</span><i style="width:100.0%"><s class="b" style="width:12.9%"></s><s class="a" style="width:4.1%"></s></i><em>17&nbsp;%</em></div></div>
+<p class="leg"><s class="b"></s> sans batterie <s class="a"></s> en plus grâce à la batterie <s class="c"></s> acheté au réseau ·&nbsp;% = avec batterie</p>
+</div>
+<div>
+<h3 class="sub">Selon votre consommation réelle</h3>
+<table class="bt"><tr><th>Consommation</th><th>Sans batterie</th><th>Avec batterie</th><th>Achat réseau</th><th>Économie</th></tr><tr><td>~3&nbsp;500 kWh/an</td><td>35&nbsp;%</td><td>65&nbsp;%</td><td>2&nbsp;266 → 1&nbsp;223 kWh</td><td>≈ 265 €</td></tr><tr><td><b>~5&nbsp;000 kWh/an (hypothèse centrale)</b></td><td>32&nbsp;%</td><td>53&nbsp;%</td><td>3&nbsp;390 → 2&nbsp;357 kWh</td><td>≈ 263 €</td></tr><tr><td>~6&nbsp;500 kWh/an</td><td>30&nbsp;%</td><td>45&nbsp;%</td><td>4&nbsp;566 → 3&nbsp;604 kWh</td><td>≈ 245 €</td></tr></table>
+<ul>
+<li>Le gain de la batterie reste stable (environ 1&nbsp;000 kWh et 250 € par an) quelle que soit la consommation : avec 5 kWc, le surplus à stocker est le facteur limitant, pas la batterie.</li>
+<li>Environ 224 cycles par an : la batterie (plus de 6&nbsp;000 cycles) n'est pas le facteur limitant.</li>
+<li><b>Voiture électrique en projet :</b> environ 15&nbsp;000 km/an ajoutent près de 2&nbsp;500 kWh, soit environ 7&nbsp;500 kWh par an au total. Avec la batterie, vos panneaux couvriraient alors environ 36 à 40&nbsp;% de votre consommation (40&nbsp;% si la voiture recharge en journée quand elle est à la maison, par exemple le mercredi et le week-end). L'économie liée à la batterie reste d'environ 250 € par an.</li>
+<li>De novembre à février, la production est faible : la batterie se remplit peu et la maison reste surtout alimentée par le réseau.</li>
+<li>La batterie fournit jusqu'à 2,5 kW : au-delà (four, plaques, lave-linge en même temps), le complément vient du réseau.</li>
+</ul>
+</div>
+</div>
+</section>
 <section>
 <h2>Mesures du toit (LiDAR 2021-2022)</h2>
 <table id="meas"></table>
@@ -121,7 +159,7 @@ ul{padding-left:1.2em;margin:6px 0}li{margin:4px 0}
 <li>État des tuiles et de la charpente côté rue avant la pose des crochets.</li>
 <li>Micro-onduleurs IQ8MC (325 W en continu) pour des panneaux de 500 W : le plafonnement les jours de plein soleil coûte environ 2 % sur l'année ici ; il est déjà déduit des chiffres.</li>
 </ul>
-<p class="note">Maquette construite à partir du relief SPW (MNS LiDAR 2021-2022, maille 50 cm) : emprises, hauteurs, pentes et orientation des toitures mesurées ; maisons voisines et végétation simplifiées. Panneau KODAK 500 W, 1 950 × 1 134 mm. Toit côté rue : 8 panneaux en portrait, 2 rangées de 4. Plate-forme : 2 panneaux sur châssis à 15°, face sud-sud-ouest. Ombre calculée heure par heure sur l'année (bâtiments et arbres du relevé laser). Production vérifiée heure par heure avec la météo réelle de 2011 à 2020 (PVGIS, Commission européenne), plafonnement des IQ8MC compris : environ 4 580 kWh/an en moyenne. Le chiffre affiché (environ 4 200 kWh) est volontairement prudent : il reste sous l'année la plus faible de ces dix ans (2013, environ 4 210 kWh). Ordre de grandeur, pas une garantie de production.</p>
+<p class="note">Maquette construite à partir du relief SPW (MNS LiDAR 2021-2022, maille 50 cm) : emprises, hauteurs, pentes et orientation des toitures mesurées ; maisons voisines et végétation simplifiées. Panneau KODAK 500 W, 1 950 × 1 134 mm. Toit côté rue : 8 panneaux en portrait, 2 rangées de 4. Plate-forme : 2 panneaux sur châssis à 15°, face sud-sud-ouest. Ombre calculée heure par heure sur l'année (bâtiments et arbres du relevé laser). Production vérifiée heure par heure avec la météo réelle de 2011 à 2020 (PVGIS, Commission européenne), plafonnement des IQ8MC compris : environ 4 580 kWh/an en moyenne. Le chiffre affiché (environ 4 200 kWh) est volontairement prudent : il reste sous l'année la plus faible de ces dix ans (2013, environ 4 210 kWh). Ordre de grandeur, pas une garantie de production. Batterie : 5,12 kWh, 90 % utilisables, 2,5 kW, rendement 93,5 % ; consommation estimée (profil type d'un ménage, sans chauffe-eau électrique), à remplacer par la consommation réelle ; prix supposés : 0,30 €/kWh à l'achat, 0,04 €/kWh à la revente, sans compteur qui tourne à l'envers ; surcoût de la batterie 1 500 € TVAC (8 990 € au lieu de 7 490 €).</p>
 </main>
 
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
