@@ -1,4 +1,4 @@
-// Maquette 3D – maison Claes, 219 Route de la Hesbaye.
+// Maquette 3D – étude solaire, implantation des panneaux.
 // Repère local de la maison : x = u le long de la façade (vers la droite vue de la rue), z = v vers la rue, y = hauteur (m, niveau trottoir = 0).
 // Emprises, hauteurs, pentes et cheminées mesurées sur le LiDAR SPW 2021-2022 ; façade d'après la photo Street View.
 {
