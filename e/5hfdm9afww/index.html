@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Votre étude solaire – implantation 3D</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700&family=Red+Hat+Text:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#070f26);--panel:light-dark(#f3f5fa,#0f1b3d);--ink:light-dark(#0b1f4b,#e8ecf7);--mute:light-dark(#4a5677,#9aa6c6);--band:#0b1f4b;--acc:#e0115f;--line:light-dark(#d7dceb,#22305a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+header{background:var(--band);color:#fff;padding:18px 20px 16px}
+header div{max-width:1240px;margin:auto}
+h1{font:700 clamp(26px,4.4vw,44px)/1.05 "Red Hat Display",system-ui,sans-serif;margin:0 0 6px}
+header p{margin:0;color:#c9d3ee;font-size:16px}
+header b{color:#fff}
+main{max-width:1240px;margin:auto;padding:16px}
+#stage{position:relative;height:min(72vh,680px);min-height:380px;border-radius:10px;overflow:hidden;background:linear-gradient(#7fa6d6,#dfe9f4)}
+#stage canvas{display:block;width:100%;height:100%;touch-action:none}
+#load{position:absolute;inset:0;display:grid;place-items:center;color:#0b1f4b;font-weight:700;background:#dfe7f2}
+#views{position:absolute;top:10px;left:10px;display:flex;gap:6px;flex-wrap:wrap}
+#tip{position:absolute;pointer-events:none;background:#0b1f4bee;color:#fff;padding:6px 9px;border-radius:6px;font-size:14px;display:none;white-space:nowrap}
+#legend{position:absolute;right:10px;bottom:10px;background:#0b1f4bdd;color:#fff;padding:8px 10px;border-radius:8px;font-size:13px;display:none}
+#legend i{display:block;height:10px;width:160px;border-radius:3px;background:linear-gradient(90deg,#e0115f,#f4a340,#2f6fe0)}
+#legend span{display:flex;justify-content:space-between}
+button,select{font:500 15px "Red Hat Text",system-ui,sans-serif;min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+#views button{background:#ffffffe6;color:#0b1f4b;border:0}
+button[aria-pressed=true]{background:var(--band);color:#fff;border-color:var(--band)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px;margin:14px 0 6px}
+.ctl>div{background:var(--panel);border-radius:10px;padding:12px 14px}
+.ctl label,.ctl h3{display:block;font-size:14px;color:var(--mute);margin:0 0 8px;font-weight:500}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+input[type=range]{width:100%;accent-color:var(--acc);height:44px}
+#hlab{font-weight:700;font-size:18px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:14px;margin:18px 0}
+.fig{border-top:3px solid var(--band);padding-top:8px}
+.fig b{display:block;font:700 30px/1.1 "Red Hat Display",system-ui,sans-serif}
+.fig.hot b{color:var(--acc)}
+.fig span{color:var(--mute);font-size:14px}
+h2{font:700 24px/1.15 "Red Hat Display",system-ui,sans-serif;margin:26px 0 10px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:22px}
+.bars div{display:grid;grid-template-columns:8.5em minmax(0,1fr) 3.5em;gap:8px;align-items:center;margin:6px 0;font-size:15px}
+.bars s{display:block;height:14px;border-radius:3px;background:var(--band);text-decoration:none}
+.bars .r s{background:#f4a340}
+table{border-collapse:collapse;width:100%;font-size:15px}
+td{padding:7px 4px;border-bottom:1px solid var(--line);vertical-align:top}
+td:last-child{text-align:right;font-weight:700}
+ul{padding-left:1.2em;margin:6px 0}li{margin:4px 0}
+.note{color:var(--mute);font-size:13px;margin-top:22px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+#brand{position:absolute;top:10px;right:10px;display:flex;align-items:center;gap:8px;background:#fffffff2;padding:6px 8px;border-radius:8px;box-shadow:0 1px 4px #0003;pointer-events:none}
+#brand img{display:block;height:30px;width:auto}
+#brand img.k{height:26px;border-radius:3px}
+@media(max-width:640px){#brand{top:auto;bottom:10px;right:10px}#brand img{height:20px}#brand img.k{height:18px}}
+</style>
+</head>
+<body>
+<header><div>
+<h1>10 panneaux : 8 sur le toit côté rue, 2 sur la plate-forme</h1>
+<p><b>31 Rue du Bois</b> · maison à toit de tuiles à deux versants (39°), faîtage parallèle à la rue ; plate-forme à toit plat à l'arrière</p>
+</div></header>
+<main>
+<div id="stage">
+<div id="brand"><img src="../../assets/logo-solution-energie.jpg" alt="Solution Énergie Belgique"><img class="k" src="../../assets/logo-kodak.jpg" alt="Kodak Brand Licensee"></div>
+<div id="load">Chargement de la maquette 3D…</div>
+<div id="views">
+<button data-v="rue" aria-pressed="true">Vue rue</button>
+<button data-v="jardin">Vue jardin</button>
+<button data-v="toit">Zoom toit</button>
+<button data-v="dessus">Dessus</button>
+</div>
+<div id="tip"></div>
+<div id="legend">Production annuelle par panneau<i></i><span><em>60 %</em><em>80 %</em><em>97 %</em></span></div>
+</div>
+
+<div class="ctl">
+<div>
+<label for="day">Soleil et ombres</label>
+<div class="row">
+<select id="day">
+<option value="355">21 décembre</option>
+<option value="80">21 mars</option>
+<option value="172" selected>21 juin</option>
+</select>
+<span id="hlab">15:00</span>
+</div>
+<input id="hour" type="range" min="5" max="22" step="0.25" value="15" aria-label="Heure">
+</div>
+<div>
+<h3>Affichage</h3>
+<div class="row">
+<button id="heat" aria-pressed="false">Couleur selon production</button>
+<button id="spin" aria-pressed="false">Tourner</button>
+</div>
+</div>
+</div>
+
+<div class="figs" id="figs"></div>
+
+<div class="two">
+<section>
+<h2>Chaque panneau à sa meilleure place</h2>
+<div class="bars" id="bars"></div>
+<p>Production de chaque panneau par rapport à un panneau idéal (plein sud, 35°, sans ombre). La maison n'a pas de versant sud : le versant côté rue, orienté est, est le meilleur des deux (environ 15 % de plus que le versant jardin, orienté ouest) et ne reçoit pratiquement aucune ombre. La plate-forme permet d'orienter deux panneaux vers le sud : ce sont les deux meilleurs de l'installation, malgré un peu d'ombre de la maison voisine en hiver.</p>
+</section>
+<section>
+<h2>Mesures du toit (LiDAR 2021-2022)</h2>
+<table id="meas"></table>
+</section>
+</div>
+
+<h2>À vérifier en visite technique</h2>
+<ul>
+<li>Façade dessinée de façon simplifiée (pas de photo de façade) : volumes, hauteurs et pentes viennent du relevé laser, pas les fenêtres ni les matériaux.</li>
+<li>Panneaux solaires thermiques existants : dessinés sur le versant jardin d'après la photo aérienne, position exacte à confirmer. Ils ne gênent pas le champ côté rue.</li>
+<li>Plate-forme : accès, étanchéité du toit plat et lestage des deux châssis inclinés.</li>
+<li>État des tuiles et de la charpente côté rue avant la pose des crochets.</li>
+<li>Micro-onduleurs IQ8MC (325 W en continu) pour des panneaux de 500 W : le plafonnement les jours de plein soleil coûte environ 2 % sur l'année ici ; il est déjà déduit des chiffres.</li>
+</ul>
+<p class="note">Maquette construite à partir du relief SPW (MNS LiDAR 2021-2022, maille 50 cm) : emprises, hauteurs, pentes et orientation des toitures mesurées ; maisons voisines et végétation simplifiées. Panneau KODAK 500 W, 1 950 × 1 134 mm. Toit côté rue : 8 panneaux en portrait, 2 rangées de 4. Plate-forme : 2 panneaux sur châssis à 15°, face sud-sud-ouest. Ombre calculée heure par heure sur l'année (bâtiments et arbres du relevé laser). Production vérifiée heure par heure avec la météo réelle de 2011 à 2020 (PVGIS, Commission européenne), plafonnement des IQ8MC compris : environ 4 580 kWh/an en moyenne. Le chiffre affiché (environ 4 200 kWh) est volontairement prudent : il reste sous l'année la plus faible de ces dix ans (2013, environ 4 210 kWh). Ordre de grandeur, pas une garantie de production.</p>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/environments/RoomEnvironment.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
