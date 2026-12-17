@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Votre étude solaire – implantation 3D</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700&family=Red+Hat+Text:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#070f26);--panel:light-dark(#f3f5fa,#0f1b3d);--ink:light-dark(#0b1f4b,#e8ecf7);--mute:light-dark(#4a5677,#9aa6c6);--band:#0b1f4b;--acc:#e0115f;--line:light-dark(#d7dceb,#22305a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+header{background:var(--band);color:#fff;padding:18px 20px 16px}
+header div{max-width:1240px;margin:auto}
+h1{font:700 clamp(26px,4.4vw,44px)/1.05 "Red Hat Display",system-ui,sans-serif;margin:0 0 6px}
+header p{margin:0;color:#c9d3ee;font-size:16px}
+header b{color:#fff}
+main{max-width:1240px;margin:auto;padding:16px}
+#stage{position:relative;height:min(72vh,680px);min-height:380px;border-radius:10px;overflow:hidden;background:linear-gradient(#7fa6d6,#dfe9f4)}
+#stage canvas{display:block;width:100%;height:100%;touch-action:none}
+#load{position:absolute;inset:0;display:grid;place-items:center;color:#0b1f4b;font-weight:700;background:#dfe7f2}
+#views{position:absolute;top:10px;left:10px;display:flex;gap:6px;flex-wrap:wrap}
+#tip{position:absolute;pointer-events:none;background:#0b1f4bee;color:#fff;padding:6px 9px;border-radius:6px;font-size:14px;display:none;white-space:nowrap}
+#legend{position:absolute;right:10px;bottom:10px;background:#0b1f4bdd;color:#fff;padding:8px 10px;border-radius:8px;font-size:13px;display:none}
+#legend i{display:block;height:10px;width:160px;border-radius:3px;background:linear-gradient(90deg,#e0115f,#f4a340,#2f6fe0)}
+#legend span{display:flex;justify-content:space-between}
+button,select{font:500 15px "Red Hat Text",system-ui,sans-serif;min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+#views button{background:#ffffffe6;color:#0b1f4b;border:0}
+button[aria-pressed=true]{background:var(--band);color:#fff;border-color:var(--band)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px;margin:14px 0 6px}
+.ctl>div{background:var(--panel);border-radius:10px;padding:12px 14px}
+.ctl label,.ctl h3{display:block;font-size:14px;color:var(--mute);margin:0 0 8px;font-weight:500}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+input[type=range]{width:100%;accent-color:var(--acc);height:44px}
+#hlab{font-weight:700;font-size:18px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:14px;margin:18px 0}
+.fig{border-top:3px solid var(--band);padding-top:8px}
+.fig b{display:block;font:700 30px/1.1 "Red Hat Display",system-ui,sans-serif}
+.fig.hot b{color:var(--acc)}
+.fig span{color:var(--mute);font-size:14px}
+h2{font:700 24px/1.15 "Red Hat Display",system-ui,sans-serif;margin:26px 0 10px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:22px}
+.bars div{display:grid;grid-template-columns:8.5em minmax(0,1fr) 3.5em;gap:8px;align-items:center;margin:6px 0;font-size:15px}
+.bars s{display:block;height:14px;border-radius:3px;background:var(--band);text-decoration:none}
+.bars .r s{background:#f4a340}
+table{border-collapse:collapse;width:100%;font-size:15px}
+td{padding:7px 4px;border-bottom:1px solid var(--line);vertical-align:top}
+td:last-child{text-align:right;font-weight:700}
+ul{padding-left:1.2em;margin:6px 0}li{margin:4px 0}
+.note{color:var(--mute);font-size:13px;margin-top:22px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div>
+<h1>20 panneaux sur le versant sud-sud-est, sans ombre</h1>
+<p><b>219 Route de la Hesbaye, 5310 Éghezée</b> · maison de deux étages, toit de 10,8 m de large à 35° orienté 158°</p>
+</div></header>
+<main>
+<div id="stage">
+<div id="load">Chargement de la maquette 3D…</div>
+<div id="views">
+<button data-v="rue" aria-pressed="true">Vue rue</button>
+<button data-v="jardin">Vue jardin</button>
+<button data-v="toit">Zoom toit</button>
+<button data-v="dessus">Dessus</button>
+</div>
+<div id="tip"></div>
+<div id="legend">Production annuelle par panneau<i></i><span><em>60 %</em><em>80 %</em><em>97 %</em></span></div>
+</div>
+
+<div class="ctl">
+<div>
+<label for="day">Soleil et ombres</label>
+<div class="row">
+<select id="day">
+<option value="355">21 décembre</option>
+<option value="80">21 mars</option>
+<option value="172" selected>21 juin</option>
+</select>
+<span id="hlab">15:00</span>
+</div>
+<input id="hour" type="range" min="5" max="22" step="0.25" value="15" aria-label="Heure">
+</div>
+<div>
+<h3>Affichage</h3>
+<div class="row">
+<button id="heat" aria-pressed="false">Couleur selon production</button>
+<button id="spin" aria-pressed="false">Tourner</button>
+</div>
+</div>
+</div>
+
+<div class="figs" id="figs"></div>
+
+<div class="two">
+<section>
+<h2>Le versant avant capte presque tout le soleil</h2>
+<div class="bars" id="bars"></div>
+<p>Production de chaque panneau par rapport à un panneau idéal (plein sud, 35°, sans ombre). Les voisins sont plus bas et les deux cheminées sont sur le faîtage, au nord des panneaux : l'ombre portée sur le champ de panneaux est quasi nulle sur l'année.</p>
+</section>
+<section>
+<h2>Mesures du toit (LiDAR 2021-2022)</h2>
+<table id="meas"></table>
+</section>
+</div>
+
+<h2>À vérifier en visite technique</h2>
+<ul>
+<li>Distance entre la rangée du haut et les deux cheminées (environ 40 cm sur la maquette).</li>
+<li>État de l'ardoise, de la charpente et de la gouttière (corniche en caisson) avant la pose des crochets.</li>
+<li>Compatibilité micro-onduleur / panneau : l'IQ8MC sort environ 320 W en continu ; pour des panneaux de 500 W, Enphase recommande plutôt l'IQ8HC.</li>
+</ul>
+<p class="note">Maquette construite à partir du relief SPW (MNS LiDAR 2021-2022, maille 50 cm) : emprises, hauteurs, pentes et orientation des toitures mesurées. Façade d'après une photo Street View ; maisons voisines, arrière et végétation simplifiés. Panneau supposé 1 961 × 1 134 mm. Pose en paysage, 5 × 4, marges de 30 cm aux rives et à l'égout. Production estimée avec une base de 950 kWh/kWc/an pour un panneau idéal en Hesbaye et un calcul d'ombre heure par heure sur l'année : ordre de grandeur, à confirmer par une simulation PVGIS.</p>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/environments/RoomEnvironment.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
